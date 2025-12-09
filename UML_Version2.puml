@@ -1,0 +1,55 @@
+@startuml
+title UngratefulBarbers — Class Diagram
+
+class Appointment {
+  - String clientName
+  - LocalDate date
+  - LocalTime time
+  - Service service
+  - Barber barber
+  - String details
+  - double price
+  - double tip
+  - int durationMinutes
+  + String toString()
+  + String toCsvLine()
+  + static Appointment fromCsvLine(String)
+}
+
+class AppointmentManager {
+  - List<Appointment> appointments
+  - Path filePath
+  + synchronized void addAppointment(Appointment)
+  + synchronized void removeAppointment(Appointment)
+  + synchronized List<Appointment> getAppointments()
+  + synchronized boolean hasIntervalConflict(LocalDate, LocalTime, int, Barber, Appointment)
+  + synchronized void saveAppointments()
+  + final synchronized void loadAppointments()
+}
+
+class AppointmentSystemGUI {
+  - AppointmentManager manager
+  - GUI components...
+  + main(String[])
+}
+
+enum Service {
+  PREMIUM_CUT
+  LINE_UP
+  REGULAR_CUT
+  SHAPE_UP
+}
+
+enum Barber {
+  AWGE
+  PAOLO
+  YUMYELL
+  DON_OPAW
+}
+
+AppointmentSystemGUI --> AppointmentManager
+AppointmentManager --> Appointment
+Appointment --> Service
+Appointment --> Barber
+
+@enduml

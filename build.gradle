@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1' // creates a fat JAR
+}
+
+group = 'com.ungrateful'
+version = '1.0.0'
+
+sourceCompatibility = '11'
+targetCompatibility = '11'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.10.1'
+}
+
+jar {
+    manifest {
+        attributes(
+                'Main-Class': 'AppointmentSystemGUI'
+        )
+    }
+}
+
+shadowJar {
+    archiveBaseName.set('UngratefulBarbers')
+    archiveClassifier.set('all')
+    archiveVersion.set('')
+    mergeServiceFiles()
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
